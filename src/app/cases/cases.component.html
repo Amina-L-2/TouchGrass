@@ -7,12 +7,20 @@
             <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 leading-tight">
                 Are You Someone Who Might Need To Touch Some Grass? 👀
             </h2>
+
+            <!-- role="status" + aria-live="polite": screen readers announce the text when it changes -->
+            <p role="status" aria-live="polite" class="mt-6 text-emerald-900 font-semibold min-h-6">
+                @if (lastPledge(); as title) {
+                    🌿 Nice! You pledged to touch grass after "{{ title }}". Pledges so far: {{ pledgeCount() }}
+                }
+            </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="galeria">
             <article class="bg-[#FAF4ED] p-6 rounded-2xl flex flex-col items-center text-left">
                 <div class="w-full aspect-video mb-5 overflow-hidden rounded-xl">
-                    <img class="w-full h-full object-cover" 
+                    <img class="w-full h-full object-cover"
                         src="/images/phoneCase-800.avif"
                         srcset="
                             /images/phoneCase-800.avif 800w,
@@ -36,12 +44,17 @@
                     neighbors. The algorithm is your only friend, and it's not even
                     a good one.
                     </p>
+                    <!-- (input/output) -> the parent sends the title down with [caseTitle]
+                         and listens for the emitted title UP with (pledged) -->
+                    <app-pledge-button
+                        [caseTitle]="'Late Night TikTok Scroller?'"
+                        (pledged)="onPledge($event)" />
                 </div>
             </article>
 
             <article class="bg-[#FAF4ED] p-6 rounded-2xl flex flex-col items-center text-left">
                 <div class="w-full aspect-video mb-5 overflow-hidden rounded-xl">
-                    <img class="w-full h-full object-cover" 
+                    <img class="w-full h-full object-cover"
                         src="/images/gymCase-800.avif"
                         srcset="
                             /images/gymCase-400.avif 400w,
@@ -64,12 +77,15 @@
                     Tracking every calorie like the world ends tomorrow. Your macros
                     have macros. Bro, the grass is free and it doesn't count reps.
                     </p>
+                    <app-pledge-button
+                        [caseTitle]="'Classic Crazy GymBro!!'"
+                        (pledged)="onPledge($event)" />
                 </div>
             </article>
 
             <article class="bg-[#FAF4ED] p-6 rounded-2xl flex flex-col items-center text-left">
                 <div class="w-full aspect-video mb-5 overflow-hidden rounded-xl">
-                    <img class="w-full h-full object-cover" 
+                    <img class="w-full h-full object-cover"
                         src="/images/tinder-800.avif"
                         srcset="
                             /images/tinder-400.avif 800w,
@@ -83,7 +99,7 @@
                         loading="lazy"
                         fetchpriority="high"
                     />
-                    
+
                 </div>
                 <div class="w-full">
                     <h3 class="text-xl font-serif font-bold text-gray-900 mb-2 leading-snug">
@@ -94,6 +110,9 @@
                     haven't posted since Tuesday. Go touch some grass, it's calmer than
                     your love life right now.
                     </p>
+                    <app-pledge-button
+                        [caseTitle]="'One-sided Crush, Huhh?'"
+                        (pledged)="onPledge($event)" />
                 </div>
             </article>
         </div>

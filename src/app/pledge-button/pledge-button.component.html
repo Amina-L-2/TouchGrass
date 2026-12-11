@@ -1,0 +1,9 @@
+<!-- (click) listens to the user.
+     {{ caseTitle() }} reads the input() signal: we CALL the signal with () to get its value. -->
+<button
+  type="button"
+  (click)="onClick()"
+  class="mt-4 inline-block bg-emerald-700 hover:bg-emerald-800 text-white font-medium py-2 px-4 rounded-xl transition-colors duration-200">
+  I'll touch grass
+  <span class="sr-only">after reading: {{ caseTitle() }}</span>
+</button>

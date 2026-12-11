@@ -1,8 +1,12 @@
-<nav>
-    <ul class="flex flex-row gap-8 ">
+<!-- aria-label names this section, so the screen readers says "Main navigation" if enabled-->
+<nav aria-label="Main navigation">
+    
+    <ul class="flex flex-row flex-wrap justify-center gap-x-5 gap-y-2 md:gap-8">
         <li>
+            <!-- ariaCurrentWhenActive="page" tells the screen readers which page is open -->
             <a routerLink="/"
                 routerLinkActive="active"
+                ariaCurrentWhenActive="page"
                 [routerLinkActiveOptions] = "{ exact: true }"
                 class=" hover:text-emerald-300 transition-colors">
                 What
@@ -12,21 +16,22 @@
         <li>
             <a routerLink="/importance"
                 routerLinkActive="active"
+                ariaCurrentWhenActive="page"
                 class="hover:text-emerald-300 transition-colors">
             Importance
             </a>
         </li>
         <li>
-            <a routerLink="/cases" 
+            <a routerLink="/cases"
                 routerLinkActive="active"
+                ariaCurrentWhenActive="page"
                 class="hover:text-emerald-300 transition-colors">
                 When
             </a>
         </li>
         <li>
-            <a id="#about" 
-                routerLink="/about"
-                routerLinkActive="active"
+            
+            <a href="#about"
                 class="hover:text-emerald-300 transition-colors">
                 Know Us
             </a>

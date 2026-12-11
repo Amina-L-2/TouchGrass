@@ -1,0 +1,20 @@
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 columns for bigger screens*/
+  gap: 1.5rem;
+}
+
+/* 2 columns when the window is 900px wide or less */
+@media (max-width: 900px) {
+  .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 1 column when the window is 600px wide or less */
+@media (max-width: 600px) {
+  .galeria {
+    grid-template-columns: 1fr;
+  }
+}

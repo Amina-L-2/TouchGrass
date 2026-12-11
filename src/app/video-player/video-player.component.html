@@ -1,15 +1,16 @@
 <div class="media">
-    <video #animation controls preload="none" 
+    <!-- #element-> #animation is the template reference. id="animation" lets the buttons point at it with aria-controls. -->
+    <video #animation id="animation" controls preload="none"
         poster="/images/video-logo.png"
         width="640" height="360"
     >
         <source src="/video/touchGrassAnimation.webm" type="video/webm" />
         <source src="/video/touchGrassAnimation.mp4"  type="video/mp4" />
 
-        <track 
-            kind="captions" 
-            src="/video/touchGrassAnimation-es.vtt" 
-            srclang="es" label="Español" default 
+        <track
+            kind="captions"
+            src="/video/touchGrassAnimation-es.vtt"
+            srclang="es" label="Español" default
         />
 
         Your browser doesn't support the video.
@@ -19,6 +20,18 @@
         <strong>Touch some fresh green grass </strong>
         · Original Video, with subtitles in Spanish
     </p>
+
+
+    <div class="flex gap-3 mt-3">
+        <button type="button" (click)="animation.play()" aria-controls="animation"
+            class="bg-emerald-700 hover:bg-emerald-800 text-white font-medium py-2 px-4 rounded-xl transition-colors duration-200">
+            Play
+        </button>
+        <button type="button" (click)="animation.pause()" aria-controls="animation"
+            class="bg-emerald-700 hover:bg-emerald-800 text-white font-medium py-2 px-4 rounded-xl transition-colors duration-200">
+            Pause
+        </button>
+    </div>
 
     <!--
     <p class="note">
