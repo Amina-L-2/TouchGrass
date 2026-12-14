@@ -3,7 +3,7 @@
 @import 'tailwindcss';
 
 /* (accessibility, visible focus): never hide the keyboard focus outline.
-   Dark green ring on the cream page, yellow ring on dark green header/footer. */
+   Dark green ring on the cream page, yellow ring on dark green header and footer. */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
